@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Human | Official Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff3131;
+            --dark-bg: #080808;
+            --card-bg: rgba(22, 22, 22, 0.9);
+            --text-color: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        /* خلفية متحركة لإضافة حياة للموقع */
+        body {
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at center, #1a0505 0%, #080808 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* حاوية الموقع مع تأثير الدخول */
+        .profile-container {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 420px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 49, 49, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(255, 49, 49, 0.15);
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* صورة البروفيل مع تأثير النبض */
+        .avatar-frame {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-red);
+            margin: 0 auto 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px var(--primary-red);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--primary-red); }
+            50% { box-shadow: 0 0 25px var(--primary-red); }
+            100% { box-shadow: 0 0 10px var(--primary-red); }
+        }
+
+        .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-size: 28px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-red); }
+        .tagline { font-size: 13px; opacity: 0.7; margin-bottom: 25px; }
+
+        /* نظام التبويبات لجعل الموقع تفاعلي */
+        .tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .tab-btn {
+            background: none; border: 1px solid #333; color: white;
+            padding: 8px 15px; border-radius: 10px; cursor: pointer;
+            transition: 0.3s; font-size: 12px;
+        }
+        .tab-btn.active { background: var(--primary-red); border-color: var(--primary-red); }
+
+        .content-section { display: none; animation: slideIn 0.5s ease; }
+        .content-section.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .about-text { font-size: 14px; color: #ccc; line-height: 1.6; margin-bottom: 20px; }
+
+        /* روابط السوشيال ميديا */
+        .link-card {
+            background: #111; color: white; text-decoration: none;
+            padding: 15px; border-radius: 15px; margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; border: 1px solid #222; transition: 0.3s;
+        }
+        .link-card:hover { background: var(--primary-red); transform: scale(1.02); }
+
+        /* الموسيقى */
+        .play-btn {
+            background: none; border: 2px solid var(--primary-red);
+            color: var(--primary-red); padding: 10px 25px;
+            border-radius: 50px; cursor: pointer; font-weight: bold;
+            margin-top: 20px; transition: 0.3s;
+        }
+        .play-btn:hover { background: var(--primary-red); color: white; }
+
+        footer { margin-top: 30px; font-size: 10px; opacity: 0.4; letter-spacing: 1px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="avatar-frame">
+            <img src="profile.jpg" alt="Mr. Human Avatar" class="avatar-img">
+        </div>
+        <h1>Mr. Human</h1>
+        <p class="tagline">Coder with no goal in life..</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('about')">ABOUT</button>
+            <button class="tab-btn" onclick="showTab('links')">SOCIAL</button>
+            <button class="tab-btn" onclick="showTab('vibes')">VIBE</button>
+        </div>
+
+        <div id="about" class="content-section active">
+            <p class="about-text">
+                Welcome to my own space. I'm just chilling, coding, watching shows, and gaming. That's it, life is simple in the void.
+            </p>
+            <div style="display: flex; gap: 5px; justify-content: center;">
+                <span style="font-size: 11px; color: var(--primary-red); border: 1px solid var(--primary-red); padding: 2px 8px; border-radius: 5px;">#GAMING</span>
+                <span style="font-size: 11px; color: var(--primary-red); border: 1px solid var(--primary-red); padding: 2px 8px; border-radius: 5px;">#CODE</span>
+            </div>
+        </div>
+
+        <div id="links" class="content-section">
+            <a href="https://youtube.com/@codenexus-ssd" class="link-card">YOUTUBE</a>
+            <a href="https://www.tiktok.com/@dz__dtg" class="link-card">TIKTOK</a>
+            <a href="https://www.roblox.com" class="link-card">ROBLOX</a>
+        </div>
+
+        <div id="vibes" class="content-section">
+            <p style="font-size: 12px; margin-bottom: 10px;">Current Vibe: Scream For My Ice Cream 🍦</p>
+            <button class="play-btn" onclick="toggleMusic()" id="mBtn">PLAY TRACK 🎵</button>
+            <audio id="bgMusic" src="music.mp3"></audio>
+        </div>
+
+        <footer>DESIGNED BY MR. HUMAN &copy; 2026</footer>
+    </div>
+
+    <script>
+        // دالة التبديل بين التبويبات
+        function showTab(tabId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // دالة الموسيقى
+        function toggleMusic() {
+            var m = document.getElementById("bgMusic");
+            var b = document.getElementById("mBtn");
+            if (m.paused) { m.play(); b.innerHTML = "PAUSE TRACK ⏸️"; }
+            else { m.pause(); b.innerHTML = "PLAY TRACK 🎵"; }
+        }
+    </script>
+</body>
+</html>
